@@ -1,41 +1,17 @@
-import { createContext, useState } from "react";
+import { useState } from "react";
+import { ProgressContext } from "./context";
 
-const ProgressContext = createContext({
-  progress: "",
-  showCart: () => {},
-  hideCart: () => {},
-  showCheckout: () => {},
-  hideCheckout: () => {},
-});
-
-export function ProgressContextProvider({ children }) {
+// Remembers which panel is open: "" (none), "cart" or "checkout".
+export default function ProgressContextProvider({ children }) {
   const [progress, setProgress] = useState("");
 
-  function showCart() {
-    setProgress("cart");
-  }
-
-  function hideCart() {
-    setProgress("");
-  }
-
-  function showCheckout() {
-    setProgress("checkout");
-  }
-
-  function hideCheckout() {
-    setProgress("");
-  }
-
-  const ProgressCntx = {
-    progress: progress,
-    showCart,
-    hideCart,
-    showCheckout,
-    hideCheckout,
+  const value = {
+    progress,
+    showCart: () => setProgress("cart"),
+    hideCart: () => setProgress(""),
+    showCheckout: () => setProgress("checkout"),
+    hideCheckout: () => setProgress(""),
   };
 
-  return <ProgressContext.Provider value={ProgressCntx}>{children}</ProgressContext.Provider>;
+  return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
-
-export default ProgressContext;

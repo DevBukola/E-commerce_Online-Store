@@ -1,15 +1,84 @@
-.productsPageWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding: 1rem;
-  padding-top: 22%;
+.page {
+  padding-top: 32px;
 }
 
-@media screen and (min-width: 768px) {
-  .productsPageWrapper {
-    flex-direction: row;
-    align-items: flex-start;
-    padding-top: 6.5%;
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.count {
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets the category row scroll instead of widening the page */
+  gap: 20px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+}
+
+.search svg {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search input,
+.sort select {
+  min-height: 44px;
+  border: 1px solid #8b8f98;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 16px;
+}
+
+.search input {
+  width: 100%;
+  padding: 0 12px 0 38px;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.sort select {
+  padding: 0 10px;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-top: 48px;
+  }
+
+  .layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .layout > nav {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
   }
 }

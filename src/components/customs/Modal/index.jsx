@@ -1,36 +1,35 @@
-import { useRef, useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import "./index.css";
+import styles from "./index.module.css";
 
-export default function Modal({ children, show, onClose, className = "" }) {
-  const dialog = useRef();
+
+export default function Modal({ children, show, onClose, label, variant = "dialog" }) {
+  const dialog = useRef(null);
 
   useEffect(() => {
-    const modal = dialog.current;
-    if (show) {
-      modal.showModal();
-    }
-
-    return () => modal.close();
+    const element = dialog.current;
+    if (show && !element.open) element.showModal();
+    if (!show && element.open) element.close();
   }, [show]);
 
-  // useEffect(() => {
-  //   const modal = dialog.current;
+  function handleCancel(event) {
+    event.preventDefault(); 
+    onClose();
+  }
 
-  //   if (show) {
-  //     modal.showModal();
-  //     document.body.style.overflow = "hidden";
-  //   }
-
-  //   return () => {
-  //     modal.close();
-  //     document.body.style.overflow = "";
-  //   };
-  // }, [show]);
+  function handleClick(event) {
+    if (event.target === dialog.current) onClose();
+  }
 
   return createPortal(
-    <dialog ref={dialog} className={`modal ${className}`} onClose={onClose}>
-      <div className="modal-content">{children}</div>
+    <dialog
+      ref={dialog}
+      className={`${styles.modal} ${styles[variant]}`}
+      aria-label={label}
+      onCancel={handleCancel}
+      onClick={handleClick}
+    >
+      {children}
     </dialog>,
     document.getElementById("modal")
   );

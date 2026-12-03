@@ -1,9 +1,61 @@
-.contactWrapper {
-    padding-top: 12%;
+.page {
+  padding: 40px 0 0;
 }
 
-@media screen and (min-width: 768px) {
-    .contactWrapper {
-        padding-top: 4%;
-    }
+.layout {
+  display: grid;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.details p {
+  max-width: 360px;
+  color: var(--muted);
+}
+
+.details dl {
+  margin: 24px 0 0;
+}
+
+.details dt {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.details dd {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.details a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form,
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.form > * {
+  width: 100%;
+}
+
+.form > button {
+  width: auto;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-top: 56px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+  }
 }

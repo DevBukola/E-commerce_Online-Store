@@ -1,56 +1,70 @@
-h3 {
-  font-size: 14px;
-}
-
-.total {
-  margin-bottom: 20px;
-  color: #facc15;
-  font-size: 14px;
-  font-weight: 600;
-  background: #3b4251;
-  padding: 6px 15px;
-  width: fit-content;
-  border-radius: 4px;
-}
-
-.successMessage {
+.form,
+.success {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
+  padding: 24px 20px;
 }
 
-.successMessage h3 {
-  margin: 0;
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--slate-soft);
+  color: #fff;
+  font-size: 14px;
 }
 
-.successMessage span {
-  font-size: 12px;
+.summary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.closeBtn {
-  width: 140px;
+.summary .total {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.row {
+  display: grid;
+  gap: 16px;
 }
 
 .actions {
   display: flex;
-  float: right;
-  margin-top: 10px;
-  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
 }
 
-.submit {
-  padding: 8px 20px;
+.success {
+  align-items: flex-start;
 }
 
+.check {
+  color: var(--success);
+}
 
-@media screen and (min-width: 768px) {
-  h3 {
-    font-size: 20px;
+.reference {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (min-width: 560px) {
+  .form,
+  .success {
+    padding: 32px;
   }
-  .total {
-    font-size: 16px;
-  }
-  .successMessage span {
-    font-size: 16px;
+
+  .row {
+    grid-template-columns: 1fr 1fr 1fr;
   }
 }

@@ -30,7 +30,8 @@
         "reviewText": "A bit too floral for my taste.",
         "rating": "3.9"
       }
-    ]
+    ],
+    "bestSeller": true
   },
   {
     "id": 2,
@@ -234,7 +235,8 @@
     "price": 9.99,
     "description": "Soft as a breeze, light as a cloud. This mint-green sweatshirt is the definition of relaxed elegance.",
     "category": "clothing",
-    "image": "/product-images/clothe4.jpg"
+    "image": "/product-images/clothe4.jpg",
+    "bestSeller": true
   },
   {
     "id": 15,
@@ -266,7 +268,8 @@
     "price": 9.99,
     "description": "Timeless craftsmanship. A classic brown oxford built for the modern gentleman.",
     "category": "shoes",
-    "image": "/product-images/shoe1.jpg"
+    "image": "/product-images/shoe1.jpg",
+    "bestSeller": true
   },
   {
     "id": 19,
@@ -354,7 +357,8 @@
     "price": 44.24,
     "description": "A sleek dial that reflects elegance under any light. Perfect for both day and night wear.",
     "category": "watches",
-    "image": "/product-images/watch1.png"
+    "image": "/product-images/watch1.jpg",
+    "bestSeller": true
   },
   {
     "id": 31,
@@ -362,7 +366,7 @@
     "price": 56,
     "description": "Luxury with a minimalist face. A timeless piece for the bold and refined.",
     "category": "watches",
-    "image": "/product-images/watch2.png"
+    "image": "/product-images/watch2.jpg"
   },
   {
     "id": 32,
@@ -378,7 +382,7 @@
     "price": 12.1,
     "description": "Sporty and durable with a modern edge. Designed for the fast-paced and focused.",
     "category": "watches",
-    "image": "/product-images/watch2.png"
+    "image": "/product-images/watch2.jpg"
   },
   {
     "id": 34,

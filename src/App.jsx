@@ -1,47 +1,50 @@
-import "./App.css";
-import Header from "./components/Header";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import ProductPage from "./pages/ProductsPage";
-import ContactUs from "./pages/ContactPage";
-import LandingPage from "./pages/LandingPage";
-import ProductDetail from "./pages/ProductDetail";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import ProductsContextProvider from "./contexts/ProductsContext";
+import ProgressContextProvider from "./contexts/ProgressContext";
 import CartContextProvider from "./contexts/CartContext";
-import { ProgressContextProvider } from "./contexts/ProgressContext";
+import ScrollToTop from "./components/ScrollToTop";
+import AnnouncementBar from "./components/AnnouncementBar";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 import Cart from "./components/Cart";
 import Checkout from "./components/Checkout";
-import Footer from "./components/Footer";
-import { takeScreenshot } from "./utilities/screenshot";
-// import SpeechRecognition, {
-//   useSpeechRecognition,
-// } from "react-speech-recognition";
+import LandingPage from "./pages/LandingPage";
+import ProductsPage from "./pages/ProductsPage";
+import ProductDetail from "./pages/ProductDetail";
+import ContactPage from "./pages/ContactPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
-  const capturePageView = () => {
-    takeScreenshot("divToScreenshot", "MyScreenshot", "image/png");
-  };
-
   return (
-    <ProgressContextProvider>
-      <CartContextProvider>
-        <div id="divToScreenshot">
-          <Router>
+    <BrowserRouter>
+      <ProductsContextProvider>
+        <ProgressContextProvider>
+          <CartContextProvider>
+            <ScrollToTop />
+            <a href="#main" className="skip-link">
+              Skip to main content
+            </a>
+
+            <AnnouncementBar />
             <Header />
-            <button className="capture-button" onClick={capturePageView}>
-              Take Screenshot
-            </button>
+
+            <main id="main">
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/products" element={<ProductsPage />} />
+                <Route path="/products/:pId" element={<ProductDetail />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </main>
+
+            <Footer />
             <Cart />
             <Checkout />
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/products" element={<ProductPage />} />
-              <Route path="/contact" element={<ContactUs />} />
-              <Route path="/products/:pId" element={<ProductDetail />} />
-            </Routes>
-            <Footer />
-          </Router>
-        </div>
-      </CartContextProvider>
-    </ProgressContextProvider>
+          </CartContextProvider>
+        </ProgressContextProvider>
+      </ProductsContextProvider>
+    </BrowserRouter>
   );
 }
 

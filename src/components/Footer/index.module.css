@@ -1,95 +1,61 @@
-.footerBg {
-  background: #f6f6f66e;
-  color: #878a92;
-  padding: 10px;
-  margin-top: 20px;
+.footer {
+  margin-top: 80px;
+  padding: 40px 0 24px;
+  background: var(--mist);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
 }
 
-.footerItems {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-}
-.footerLogoWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.columns {
+  display: grid;
+  gap: 32px;
 }
 
-.logo h3 {
-  color: #111;
-  margin: 0;
+.brand {
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
 }
-.text {
+
+.openingHours {
+  margin-top: 14px;
   font-size: 14px;
-  color: #878a92;
-  margin: 0;
-}
-.socials {
-  display: flex;
-  gap: 10px;
+  color: var(--muted);
+  color: var(--ink);
 }
 
-.links {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
+.about p:last-child {
+  max-width: 320px;
 }
-.links h3 {
-  /* margin: 15px 0; */
-  color: #111;
+
+.heading {
+  margin-bottom: 12px;
+  font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 500;
-  margin: 0;
-  margin-bottom: 10px;
-  margin-top: 20px;
-  padding: 0;
+  font-weight: 600;
+  color: var(--ink);
 }
-.links a {
-  color: inherit;
+
+.footer li + li {
+  margin-top: 8px;
+}
+
+.footer li a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.copyright {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
   font-size: 14px;
-  padding-bottom: 5px;
 }
 
-
-@media (min-width: 760px) {
-  .footerBg {
-    margin-top: 70px;
-  }
-  .footerItems {
-    flex-direction: row;
-  }
-  .footerLinksWrapper {
-    display: flex;
-    flex: 1;
-    justify-content: space-between;
-    margin-bottom: 90px;
-    gap: 6px;
-  }
-
-  .footerItems {
-    gap: 40px;
-  }
-
-  .text {
-    font-size: 18px;
-    width: 400px;
-  }
-  .links {
-    margin-bottom: 70px;
-  }
-  .links a {
-    font-size: 16px;
-  }
-
-  .links h3 {
-    font-size: 16px;
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: 2fr 1fr 1fr;
   }
 }

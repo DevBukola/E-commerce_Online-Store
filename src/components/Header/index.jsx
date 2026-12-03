@@ -1,70 +1,86 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { HiBars3, HiOutlineShoppingBag, HiXMark } from "react-icons/hi2";
+import Container from "../customs/Container";
+import { useCart } from "../../contexts/CartContext/context";
+import { useProgress } from "../../contexts/ProgressContext/context";
 import styles from "./index.module.css";
-import { Link } from "react-router-dom";
-import Button from "../customs/Button";
-import { useContext, useState } from "react";
-import { CartContext } from "../../contexts/CartContext";
-import ProgressContext from "../../contexts/ProgressContext";
+
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/products", label: "Products" },
+  { to: "/contact", label: "Contact" },
+];
 
 function Header() {
-  const cartCntx = useContext(CartContext);
-  const ProgressCntx = useContext(ProgressContext);
-
+  const { totalItems } = useCart();
+  const { showCart } = useProgress();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const totalCartItems = cartCntx.items.reduce((totalNumberOfItems, item) => {
-    return totalNumberOfItems + item.quantity;
-  }, 0);
-
-  function handleShowCart() {
-    ProgressCntx.showCart();
-  }
-
-  function toggleMenu() {
-    setMenuOpen((prev) => !prev);
-  }
+  // Lets the Escape key close the mobile menu.
+  useEffect(() => {
+    if (!menuOpen) return;
+    function handleKey(event) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [menuOpen]);
 
   return (
-    <header id={styles.headerContainer}>
-      <div id={styles.headerTitle}>
-        <h1 className={styles.storeName}><Link to='/'>Lustré</Link></h1>
-      </div>
+    <header className={styles.header}>
+      <Container>
+        <div className={styles.bar}>
+          <Link to="/" className={styles.brand}>
+            Lustré
+          </Link>
 
-      <ul className={`${styles.routeLinks} ${menuOpen ? styles.show : ""}`}>
-        <li>
-          <Link to="/" onClick={() => setMenuOpen(false)}>
-            Home
-          </Link>
-        </li>
-        <li>
-          <Link to="/products " onClick={() => setMenuOpen(false)}>
-            Products
-          </Link>
-        </li>
-        {/* <li><Link to='/'>About</Link></li> */}
-        <li>
-          <Link to="/contact" onClick={() => setMenuOpen(false)}>
-            Contact
-          </Link>
-        </li>
-      </ul>
-      <div className={styles.cartWrapper}>
-        <nav>
-          <Button onlyText className={styles.cart} onClick={handleShowCart}>
-            Cart ({totalCartItems})
-          </Button>
-        </nav>
+          <nav
+            id="main-nav"
+            aria-label="Main"
+            className={`${styles.nav} ${menuOpen ? styles.open : ""}`}
+          >
+            <ul className={styles.navList}>
+              {links.map((link) => (
+                <li key={link.to}>
+                  <NavLink
+                    to={link.to}
+                    end={link.to === "/"}
+                    className={styles.navLink}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <div className={styles.hamburger} onClick={toggleMenu}>
-          <span></span>
-          <span></span>
-          <span></span>
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={styles.cartButton}
+              onClick={showCart}
+              aria-label={`Open cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}`}
+            >
+              <HiOutlineShoppingBag size={24} aria-hidden="true" />
+              <span className={styles.cartText}>Cart</span>
+              {totalItems > 0 && <span className={styles.badge}>{totalItems}</span>}
+            </button>
+
+            <button
+              type="button"
+              className={styles.menuButton}
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="main-nav"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+            >
+              {menuOpen ? <HiXMark size={26} /> : <HiBars3 size={26} />}
+            </button>
+          </div>
         </div>
-      </div>
-      {/* <div className={styles.hamburger} onClick={toggleMenu}>
-        <span></span>
-        <span></span>
-        <span></span>
-      </div> */}
+      </Container>
     </header>
   );
 }

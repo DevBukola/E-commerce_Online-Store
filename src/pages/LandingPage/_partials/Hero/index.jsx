@@ -1,35 +1,29 @@
-import { useNavigate } from "react-router-dom";
-import styles from "./index.module.css";
+import Container from "../../../../components/customs/Container";
 import Button from "../../../../components/customs/Button";
-import Format from "../../../../components/customs/Format";
+import styles from "./index.module.css";
 
 const Hero = () => {
-  const navigation = useNavigate();
-  const viewCollection = () => {
-    navigation("/products");
-  };
   return (
-    <div className={styles.heroBg}>
-      <Format>
-        <div className={styles.heroWrapper}>
-          <div className={styles.heroMessage}>
-            <h1 className={styles.head}>Fresh Arrivals Online</h1>
-            <p>Discover Our Newest Collection Today.</p>
-            <Button onClick={viewCollection} className={styles.heroBtn}>
-              View Collection
-            </Button>
+    <section className={styles.hero}>
+      <Container>
+        <div className={styles.inner}>
+          <div className={styles.message}>
+            <h1>Fresh arrivals, online</h1>
+            <p>Shoes, clothing, perfume and watches. Discover our newest collection today.</p>
+            <Button to="/products">View collection</Button>
           </div>
-          <div className={styles.heroImgWrapper}>
-            {/* <span className="ellipse"></span> */}
+          <div className={styles.imageWrap}>
             <img
-              className={styles.heroImage}
               src="/product-images/clothe3.jpg"
-              alt=""
+              alt="Black crew-neck sweatshirt"
+              width="900"
+              height="900"
+              fetchPriority="high"
             />
           </div>
         </div>
-      </Format>
-    </div>
+      </Container>
+    </section>
   );
 };
 

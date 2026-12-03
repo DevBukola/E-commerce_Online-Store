@@ -1,0 +1,11 @@
+.bar {
+  padding: 8px 16px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+
+.bar strong {
+  color: var(--gold);
+}

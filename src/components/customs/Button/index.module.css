@@ -1,16 +1,69 @@
-.textBtn {
-  background: inherit;
-  color: #000;
-  border: none;
-  outline: none;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.15s, color 0.15s;
 }
 
-.btn {
-  background: #111;
-  color: #ffffff;
-  border: none;
-  outline: none;
-  border-radius: 6px;
-  padding: 8px;
-  text-align: center;
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--ink);
+  color: #fff;
+}
+.primary:hover {
+  background: var(--slate-soft);
+}
+
+.gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+.gold:hover {
+  background: #eab308;
+}
+
+.outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.outline:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* // on dark screen */
+.onDark {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.onDark:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.text {
+  min-height: 0;
+  padding: 6px 4px;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.full {
+  width: 100%;
 }

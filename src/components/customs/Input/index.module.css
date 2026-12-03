@@ -1,46 +1,40 @@
-.inputGroup {
+.field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-p {
-  padding: 0;
-  margin: 0;
+.field label {
+  font-size: 14px;
+  font-weight: 600;
 }
 
-input {
-  margin-bottom: 12px;
-  padding: 4px;
-  font-size: 12px;
-  border-radius: 4px;
-  outline: none;
-  border: none;
-  border: 1px solid gray;
-  box-shadow: 0 1px 1px 1px  rgba(0, 0, 0, 0.1);
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #8b8f98;
+  border-radius: var(--radius-sm);
+  background: #fff;
 }
 
-input:hover {
-  border: 1px solid red;
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
 }
 
-label {
-  color: #111;
-  font-weight: bold;
-  font-size: 10px;
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--ink);
 }
 
-@media screen and (min-width: 768px) {
-  .inputGroup {
-    gap: 8px;
-  }
-  label {
-    color: #111;
-    font-weight: bold;
-    font-size: 16px;
-  }
-  input {
-    padding: 8px;
-    font-size: 14px;
-  }
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.error {
+  font-size: 13px;
+  color: var(--danger);
 }

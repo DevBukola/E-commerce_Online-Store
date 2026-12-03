@@ -1,0 +1,61 @@
+/* Mobile: a row of buttons that scrolls sideways */
+.list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.option:hover {
+  border-color: var(--ink);
+}
+
+.option[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.count {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* Desktop: a vertical list down the left side */
+@media (min-width: 768px) {
+  .list {
+    flex-direction: column;
+    gap: 4px;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .option {
+    width: 100%;
+    justify-content: space-between;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+  }
+
+  .option:hover {
+    background: var(--mist);
+  }
+
+  .option[aria-pressed="true"] {
+    background: var(--ink);
+  }
+}

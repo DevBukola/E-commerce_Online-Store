@@ -1,109 +1,142 @@
-import { useContext, useState } from "react";
-import { CartContext } from "../../contexts/CartContext";
+import { useState } from "react";
+import { HiCheckCircle } from "react-icons/hi2";
 import Modal from "../customs/Modal";
-import styles from "./index.module.css";
-import formatCurrency from "../../utilities/formatting";
-import Input from "../customs/Input";
 import Button from "../customs/Button";
-import ProgressContext from "../../contexts/ProgressContext";
+import Input from "../customs/Input";
+import { useCart } from "../../contexts/CartContext/context";
+import { useProgress } from "../../contexts/ProgressContext/context";
+import { formatCurrency } from "../../utilities/formatting";
+import { validate } from "../../utilities/validation";
+import styles from "./index.module.css";
+
+// These are the fields that must be filled in.
+const requiredFields = {
+  fullName: "full name",
+  email: "email address",
+  address: "street address",
+  city: "city",
+  state: "state or region",
+  postalCode: "postal code",
+};
+
+function makeOrderReference() {
+  return `LUS-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+}
 
 function Checkout() {
-  const cartCntx = useContext(CartContext);
-  const ProgressCntx = useContext(ProgressContext);
-  const [orderSuccess, setOrderSuccess] = useState(false);
-  const [customerEmail, setCustomerEmail] = useState("");
+  const { items, subtotal, clearCart } = useCart();
+  const { progress, hideCheckout, showCart } = useProgress();
+  const [errors, setErrors] = useState({});
+  const [order, setOrder] = useState(null); // filled in once the order is placed.
 
-  const cartTotal = cartCntx.items.reduce(
-    (totalPrice, item) => totalPrice + item.quantity * item.price,
-    0
-  );
-
-  function handleCloseCheckout() {
-    ProgressCntx.hideCheckout();
-    setOrderSuccess(false);
+  function handleClose() {
+    hideCheckout();
+    setErrors({});
+    setOrder(null);
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
+  function handleSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
 
-    const formData = new FormData(e.target);
-    const customer = Object.fromEntries(formData.entries());
+    const foundErrors = validate(values, requiredFields);
+    setErrors(foundErrors);
 
-    setCustomerEmail(customer.Email || customer.email);
-    setOrderSuccess(true);
+    const firstInvalid = Object.keys(requiredFields).find((name) => foundErrors[name]);
+    if (firstInvalid) {
+      form.elements[firstInvalid].focus();
+      return;
+    }
 
-    cartCntx.clearCart();
+    // This store has no server yet, so the order is only simulated. Values and items will be sent to the API here later, to make it real.
+    setOrder({ reference: makeOrderReference(), email: values.email, total: subtotal });
+    clearCart();
+  }
+
+  // Remove an error as soon as the person starts fixing that field.
+  function handleInput(event) {
+    const { name } = event.target;
+    if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
   }
 
   return (
-    <Modal
-      show={ProgressCntx.progress === "checkout"}
-      onClose={handleCloseCheckout}
-    >
-      {orderSuccess ? (
-        <div className={styles.successMessage}>
-          <h3>Order Received</h3>
-          <span className={styles.orderMsg}>
-            Thank you for your purchase! We'll reach out to you at{" "}
-            <strong>{customerEmail}</strong>.
-          </span>
-          <Button className={styles.closeBtn} onClick={handleCloseCheckout}>Close</Button>
+    <Modal label="Checkout" show={progress === "checkout"} onClose={handleClose}>
+      {order ? (
+        <div className={styles.success}>
+          <HiCheckCircle size={48} className={styles.check} aria-hidden="true" />
+          <h2>Order received</h2>
+          <p>
+            Thank you for your order. We’ll send the details to <strong>{order.email}</strong>.
+          </p>
+          <p className={styles.reference}>
+            Order number: <strong>{order.reference}</strong> · Total:{" "}
+            <strong>{formatCurrency.format(order.total)}</strong>
+          </p>
+          <Button to="/products" onClick={handleClose}>
+            Continue shopping
+          </Button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit}>
-          <h3>Checkout</h3>
-          <p className={styles.total}>Total Amount: {formatCurrency.format(cartTotal)}</p>
+        <form className={styles.form} onSubmit={handleSubmit} onInput={handleInput} noValidate>
+          <h2>Checkout</h2>
 
+          <ul className={styles.summary} aria-label="Order summary">
+            {items.map((item) => (
+              <li key={item.id}>
+                <span>
+                  {item.title} × {item.quantity}
+                </span>
+                <span>{formatCurrency.format(item.price * item.quantity)}</span>
+              </li>
+            ))}
+            <li className={styles.total}>
+              <span>Total</span>
+              <span>{formatCurrency.format(subtotal)}</span>
+            </li>
+          </ul>
+
+          <Input label="Full name" name="fullName" autoComplete="name" error={errors.fullName} />
           <Input
-            className={styles.input}
-            label="Full Name"
-            type="text"
-            name="fullName"
-            required
-          />
-          <Input
-            className={styles.input}
-            label="Email"
-            type="email"
+            label="Email address"
             name="email"
-            required
+            type="email"
+            autoComplete="email"
+            error={errors.email}
           />
           <Input
-            className={styles.input}
-            label="Address"
-            type="text"
+            label="Street address"
             name="address"
-            required
+            autoComplete="street-address"
+            error={errors.address}
           />
-          <div>
+          <div className={styles.row}>
+            <Input label="City" name="city" autoComplete="address-level2" error={errors.city} />
             <Input
-              className={styles.input}
-              label="Postal Code"
-              type="text"
-              name="postalCode"
-              required
-            />
-            <Input
-              className={styles.input}
-              label="State"
-              type="text"
+              label="State or region"
               name="state"
-              required
+              autoComplete="address-level1"
+              error={errors.state}
             />
             <Input
-              className={styles.input}
-              label="City"
-              type="text"
-              name="city"
-              required
+              label="Postal code"
+              name="postalCode"
+              autoComplete="postal-code"
+              error={errors.postalCode}
             />
           </div>
 
           <div className={styles.actions}>
-            <Button onlyText type="button" onClick={handleCloseCheckout}>
-              Close
+            <Button
+              variant="text"
+              onClick={() => {
+                hideCheckout();
+                showCart();
+              }}
+            >
+              Back to cart
             </Button>
-            <Button type="submit" className={styles.submit}>Submit</Button>
+            <Button type="submit">Place order</Button>
           </div>
         </form>
       )}

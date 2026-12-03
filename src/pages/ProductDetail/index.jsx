@@ -1,89 +1,151 @@
-import { useContext, useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { HiCheck } from "react-icons/hi2";
+import Container from "../../components/customs/Container";
 import Button from "../../components/customs/Button";
+import ProductGrid from "../../components/ProductGrid";
+import Stars from "../../components/Stars";
+import Reviews from "./_partials/Reviews";
+import { useProducts } from "../../contexts/ProductsContext/context";
+import { useAddToCart } from "../../hooks/useAddToCart";
+import { usePageTitle } from "../../hooks/usePageTitle";
+import { getCategoryLabel } from "../../data/categories";
+import { siteInfo } from "../../data/siteInfo";
+import { formatCurrency } from "../../utilities/formatting";
 import styles from "./index.module.css";
-import { ReviewButton } from "../../components/customs/ReviewButton";
-import { CiHeart } from "react-icons/ci";
-import DescriptionBox from "./_partials/DescriptionBox";
-import { CartContext } from "../../contexts/CartContext";
-import formatCurrency from "../../utilities/formatting";
 
 function ProductDetail() {
   const { pId } = useParams();
-  const [product, setProduct] = useState(null);
-  const cartCntx = useContext(CartContext);
+  const { products, status, retry } = useProducts();
+  const product = products.find((item) => item.id === Number(pId));
 
-  useEffect(() => {
-    async function fetchProducts() {
-      const response = await fetch("/products.json");
-      const value = await response.json();
-      const individualProduct = value.find((item) => item.id === parseInt(pId));
-      setProduct(individualProduct);
-    }
-    fetchProducts();
-  }, [pId]);
+  usePageTitle(product ? product.title : "Product");
 
-  if (!product) return <p>Loading Product...</p>;
-
-  function handleAddProductToCart() {
-    cartCntx.addItem(product);
+  if (status === "loading") {
+    return (
+      <Container>
+        <div className={styles.loading} role="status">
+          Loading product…
+        </div>
+      </Container>
+    );
   }
 
+  if (status === "error") {
+    return (
+      <Container>
+        <div className={styles.message} role="alert">
+          <h1>We couldn’t load this product</h1>
+          <p>Check your connection and try again.</p>
+          <Button onClick={retry}>Try again</Button>
+        </div>
+      </Container>
+    );
+  }
+
+  if (!product) {
+    return (
+      <Container>
+        <div className={styles.message}>
+          <h1>Product not found</h1>
+          <p>This product may have been removed.</p>
+          <Button to="/products">Browse all products</Button>
+        </div>
+      </Container>
+    );
+  }
+
+  return <ProductView product={product} products={products} />;
+}
+
+// Split out so the "add to cart" hook only runs once once it is certain the proudct exists.
+function ProductView({ product, products }) {
+  const { added, add } = useAddToCart(product);
+
+  const reviews = product.reviewDetail ?? [];
+  const average =
+    reviews.length > 0
+      ? reviews.reduce((sum, review) => sum + parseFloat(review.rating), 0) / reviews.length
+      : 0;
+
+  const related = products
+    .filter((item) => item.category === product.category && item.id !== product.id)
+    .slice(0, 4);
+
   return (
-    <div>
-      <div id={styles.individualProductDetail}>
-        <div className={styles.itemWrapper}>
-          <div className={styles.imageContainer}>
-            <img className={styles.img} src={product.image} alt="" />
+    <Container>
+      <div className={styles.page}>
+        <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+          <ol>
+            <li>
+              <Link to="/products">Products</Link>
+            </li>
+            <li>
+              <Link to={`/products?category=${product.category}`}>
+                {getCategoryLabel(product.category)}
+              </Link>
+            </li>
+            <li aria-current="page">{product.title}</li>
+          </ol>
+        </nav>
+
+        <div className={styles.product}>
+          <div className={styles.imageWrap}>
+            <img src={product.image} alt={product.title} width="900" height="900" />
           </div>
-          <div className={styles.itemProperties}>
-            <h3 className={styles.itemName}>{product.title}</h3>
-            <div>
-              <div className={styles.rating}>
-                <div className={styles.itemaRating}>
-                  <ReviewButton
-                    label={
-                      product.review ? (
-                        <span>
-                          <span className="review-one">
-                            {product.review.review1 || "N/A"}
-                          </span>{" "}
-                          -
-                          <span className="review-two">
-                            {product.review.review2 || "N/A"}
-                          </span>
-                        </span>
-                      ) : (
-                        "Not yet rated."
-                      )
-                    }
-                    className={styles.itemReview}
-                  />
-                </div>
-              </div>
-            </div>
-            <h4 className={styles.itemPrice}>
-              {formatCurrency.format(product.price)}
-            </h4>
 
-            <h3 className={styles.description}>{product.description}</h3>
+          <div className={styles.info}>
+            <h1>{product.title}</h1>
 
-            <div className={styles.itemAddToCart}>
-              <Button
-                onClick={handleAddProductToCart}
-                className={styles.cartButton}
-              >
-                ADD TO CART
+            <p className={styles.rating}>
+              {reviews.length > 0 ? (
+                <>
+                  <Stars rating={average} />
+                  <a href="#reviews">
+                    {average.toFixed(1)} ({reviews.length} {reviews.length === 1 ? "review" : "reviews"})
+                  </a>
+                </>
+              ) : (
+                <span>No reviews yet</span>
+              )}
+            </p>
+
+            <p className={styles.price}>{formatCurrency.format(product.price)}</p>
+            <p className={styles.description}>{product.description}</p>
+
+            {product.features?.length > 0 && (
+              <ul className={styles.features}>
+                {product.features.map((feature) => (
+                  <li key={feature}>
+                    <HiCheck aria-hidden="true" /> {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className={styles.buy}>
+              <Button onClick={add} className={styles.addButton}>
+                {added ? "Added to cart" : "Add to cart"}
               </Button>
-              <CiHeart className={styles.heart} />
-            </div>
-            <div className={styles.shipping}>
-              - FREE SHIPPING ON ORDERS $100+
+              <span className="sr-only" role="status">
+                {added ? `${product.title} added to cart` : ""}
+              </span>
+              <p className={styles.shipping}>
+                Free shipping on orders over {formatCurrency.format(siteInfo.freeShippingFrom).replace(".00", "")}
+              </p>
             </div>
           </div>
         </div>
+
+        <Reviews reviews={reviews} />
+
+        {related.length > 0 && (
+          <section className={styles.related} aria-labelledby="related-heading">
+            <h2 id="related-heading">You may also like</h2>
+            <ProductGrid products={related} variant="featured" />
+          </section>
+        )}
       </div>
-    </div>
+    </Container>
   );
 }
 

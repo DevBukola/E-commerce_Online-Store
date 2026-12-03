@@ -1,36 +1,26 @@
-import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import Container from "../../../../components/customs/Container";
+import ProductGrid from "../../../../components/ProductGrid";
+import { useProducts } from "../../../../contexts/ProductsContext/context";
 import styles from "./index.module.css";
-import ProductItem from "../../../ProductsPage/_partials/ProductItem";
-4;
 
 function BestSelling() {
-  const [bestProducts, setBestProducts] = useState([]);
+  const { products } = useProducts();
+  // products.json marks the best sellers with "bestSeller": true
+  const bestSellers = products.filter((product) => product.bestSeller);
 
-  useEffect(() => {
-    async function fetchProducts() {
-      const response = await fetch("/products.json");
-
-      if (!response.ok) {
-      }
-      const products = await response.json();
-
-      const selected = products.slice(0, 4);
-      setBestProducts(selected);
-    }
-    fetchProducts();
-  }, []);
   return (
-    <div>
-      <div className={styles.bestSelling}>
-        <p className={styles.bestSellingParag}>Shop Now</p>
-        <h1 className={styles.bestSellingHeader}>Best Selling</h1>
-      </div>
-      <div className={styles.productsGrid}>
-        {bestProducts.map((product) => (
-          <ProductItem key={product.id} product={product} />
-        ))}
-      </div>
-    </div>
+    <section className={styles.section}>
+      <Container>
+        <div className={styles.heading}>
+          <h2>Best sellers</h2>
+          <Link to="/products" className={styles.viewAll}>
+            View all products
+          </Link>
+        </div>
+        <ProductGrid products={bestSellers} variant="featured" />
+      </Container>
+    </section>
   );
 }
 

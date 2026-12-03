@@ -1,177 +1,122 @@
-@import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
 
-#headerContainer {
+.bar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  padding: 10px 15px;
-  background: white;
-  color: black;
-  position: relative;
-  box-shadow: 0px 1px 0 0 rgba(0, 0, 0, 0.2);
-  position: fixed;
-  z-index: 9999;
-  width: 100%;
-}
-
-.storeName {
-  font-size: 16px;
-  font-family: "Playfair Display", serif;
-}
-
-a {
-  text-decoration: none;
-  color: black;
-  cursor: pointer;
-}
-
-#headerTitle {
-  display: flex;
-  align-items: center;
   gap: 16px;
+  height: var(--header-height);
 }
 
-#headerTitle img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-  border-radius: 50%;
-  border: 2px solid yellow;
-  padding: 5px;
+.brand {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
 }
 
-.routeLinks {
+/* Mobile: the menu is a dark panel that drops down under the header */
+.nav {
   display: none;
-  flex-direction: column;
   position: absolute;
-  top: 10px;
+  top: 100%;
   left: 0;
-  width: 70%;
-  background: white;
-  padding: 30px 20px;
-  border-top: 1px solid #ccc;
-  gap: 20px;
-  background-color: #111;
+  right: 0;
+  padding: 8px 16px 20px;
+  background: var(--ink);
 }
 
-.routeLinks.show {
-  display: flex;
+.nav.open {
+  display: block;
+  width: 85%;
 }
 
-.routeLinks li {
-  list-style-type: none;
+.navLink {
+  display: block;
+  padding: 14px 4px;
+  color: #fff;
   font-size: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.routeLinks li a {
-  color: white;
+.navLink[aria-current="page"] {
+  color: var(--gold);
 }
 
-.cart {
-  color: #000;
-  font-size: 16px;
-}
-
-.cartWrapper {
+.actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.hamburger {
-  display: flex;
-  flex-direction: column;
   gap: 4px;
-  cursor: pointer;
 }
 
-.hamburger span {
-  width: 25px;
-  height: 3px;
-  background: black;
-  border-radius: 2px;
+.cartButton,
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-weight: 500;
 }
 
-@media screen and (min-width: 768px) {
-  #headerContainer {
+.cartText {
+  display: none;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (min-width: 480px) {
+  .cartText {
+    display: inline;
+  }
+}
+
+/* Desktop: the menu sits in the header bar */
+@media (min-width: 768px) {
+  .nav {
+    display: block;
+    position: static;
+    padding: 0;
+    background: none;
+  }
+
+  .navList {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 30px;
-    background: white;
-    color: black;
-    position: fix;
+    gap: 32px;
   }
 
-  a {
-    text-decoration: none;
-    color: black;
-    cursor: pointer;
-  }
-  .storeName {
-    font-size: 22px;
+  .navLink {
+    padding: 6px 0;
+    color: var(--ink);
+    font-size: 15px;
+    border-bottom: 2px solid transparent;
   }
 
-  #headerTitle {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+  .navLink[aria-current="page"] {
+    color: var(--ink);
+    border-bottom-color: var(--gold);
   }
 
-  #headerTitle img {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    border-radius: 50%;
-    border: 2px solid yellow;
-    padding: 5px;
-  }
-
-  .routeLinks {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 20px;
-    top: 0;
-    width: unset;
-    position: unset;
-    border-top: none;
-    background-color: inherit;
-    padding: unset;
-  }
-
-  .routeLinks li {
-    list-style-type: none;
-    font-size: 18px;
-    margin-left: unset;
-  }
-
-  .routeLinks li a {
-    color: black;
-  }
-
-  .cart {
-    color: #000;
-    font-size: 16px;
-  }
-
-  .hamburger {
+  .menuButton {
     display: none;
-    flex-direction: column;
-    gap: 4px;
-    cursor: pointer;
   }
-
-  .hamburger span {
-    width: 25px;
-    height: 3px;
-    background: black;
-    border-radius: 2px;
-  }
-}
-
-@media screen and (min-width: 992px) {
-}
-
-@media screen and (min-width: 1200px) {
 }
